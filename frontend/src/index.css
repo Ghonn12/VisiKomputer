@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #000000;
+  cursor: crosshair; /* Style kursor gaming */
+  color: white;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000; 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff0033; 
+}
+
+/* Utility Class untuk Glassmorphism */
+.glass-card {
+  @apply bg-neutral-900/60 backdrop-blur-md border border-primary/20 shadow-2xl;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glass-card:hover {
+  @apply border-primary/50;
+  box-shadow: 0 0 20px rgba(255, 0, 51, 0.1);
+}
+.cv-background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1; /* Di belakang konten utama, tapi di depan partikel lama */
+  overflow: hidden;
+  opacity: 0.6; /* Agar tidak terlalu mengganggu */
+}
+
+/* Gaya dasar Kotak Deteksi (Bounding Box) */
+.cv-box {
+  position: absolute;
+  border: 1px solid rgba(255, 0, 51, 0.5); /* Merah transparan */
+  box-shadow: 0 0 8px rgba(255, 0, 51, 0.2);
+  color: rgba(255, 0, 51, 0.7);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 10px;
+  padding: 2px;
+  opacity: 0; /* Mulai dari tidak terlihat */
+}
+
+/* Garis Scan di dalam kotak */
+.cv-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 0, 51, 0.8);
+  box-shadow: 0 0 5px #ff0033;
+  animation: scanline 3s linear infinite;
+}
+
+/* Label di atas kotak */
+.cv-label {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  background: rgba(255, 0, 51, 0.2);
+  padding: 1px 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- KEYFRAMES ANIMASI --- */
+
+/* Animasi muncul, diam sebentar, lalu hilang */
+@keyframes cv-appears {
+  0% { opacity: 0; transform: scale(0.9); }
+  10% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* Animasi garis scan bergerak dari atas ke bawah */
+@keyframes scanline {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Variasi Posisi dan Waktu (Agar terlihat acak) */
+.cv-box-1 {
+  top: 20%; left: 15%; width: 150px; height: 200px;
+  animation: cv-appears 8s ease-in-out infinite;
+}
+.cv-box-2 {
+  top: 60%; left: 75%; width: 200px; height: 120px;
+  animation: cv-appears 12s ease-in-out 2s infinite; /* Delay 2 detik */
+}
+.cv-box-3 {
+  top: 10%; left: 60%; width: 100px; height: 100px;
+  animation: cv-appears 10s ease-in-out 5s infinite; /* Delay 5 detik */
+}
+.cv-box-4 {
+  top: 70%; left: 10%; width: 180px; height: 150px;
+  animation: cv-appears 15s ease-in-out 1s infinite;
+}
+
+/* Efek Grid Samar di seluruh layar */
+.cv-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(toright, rgba(255,0,51,0.05) 1px, transparent 1px),
+    linear-gradient(tobottom, rgba(255,0,51,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -2;
+}
+.cv-background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1; /* Di belakang konten utama, tapi di depan partikel lama */
+  overflow: hidden;
+  opacity: 0.6; /* Agar tidak terlalu mengganggu */
+}
+
+/* Gaya dasar Kotak Deteksi (Bounding Box) */
+.cv-box {
+  position: absolute;
+  border: 1px solid rgba(255, 0, 51, 0.5); /* Merah transparan */
+  box-shadow: 0 0 8px rgba(255, 0, 51, 0.2);
+  color: rgba(255, 0, 51, 0.7);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 10px;
+  padding: 2px;
+  opacity: 0; /* Mulai dari tidak terlihat */
+}
+
+/* Garis Scan di dalam kotak */
+.cv-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 0, 51, 0.8);
+  box-shadow: 0 0 5px #ff0033;
+  animation: scanline 3s linear infinite;
+}
+
+/* Label di atas kotak */
+.cv-label {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  background: rgba(255, 0, 51, 0.2);
+  padding: 1px 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- KEYFRAMES ANIMASI --- */
+
+/* Animasi muncul, diam sebentar, lalu hilang */
+@keyframes cv-appears {
+  0% { opacity: 0; transform: scale(0.9); }
+  10% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* Animasi garis scan bergerak dari atas ke bawah */
+@keyframes scanline {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Variasi Posisi dan Waktu (Agar terlihat acak) */
+.cv-box-1 {
+  top: 20%; left: 15%; width: 150px; height: 200px;
+  animation: cv-appears 8s ease-in-out infinite;
+}
+.cv-box-2 {
+  top: 60%; left: 75%; width: 200px; height: 120px;
+  animation: cv-appears 12s ease-in-out 2s infinite; /* Delay 2 detik */
+}
+.cv-box-3 {
+  top: 10%; left: 60%; width: 100px; height: 100px;
+  animation: cv-appears 10s ease-in-out 5s infinite; /* Delay 5 detik */
+}
+.cv-box-4 {
+  top: 70%; left: 10%; width: 180px; height: 150px;
+  animation: cv-appears 15s ease-in-out 1s infinite;
+}
+
+/* Efek Grid Samar di seluruh layar */
+.cv-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(toright, rgba(255,0,51,0.05) 1px, transparent 1px),
+    linear-gradient(tobottom, rgba(255,0,51,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -2;
+}

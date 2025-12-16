@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minggu 4 – Naive Bayes (Pandas & Numpy)</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        pre {
+            background: #f1f1f1;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .section-title {
+            border-left: 4px solid #0d6efd;
+            padding-left: 10px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">GLCM Platform</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('index') }}">Minggu 1 - GLCM Dasar</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('tugas2') }}">
+                        Minggu 2 - Deteksi Warna Kulit
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('tugas3') }}">Minggu 3 - Decision Tree</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ url_for('tugas4_page') }}">
+                        Minggu 4 - Naive Bayes
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="container mt-4">
+
+        <!-- INTRO -->
+        <div class="card p-4 mb-4">
+            <h3>📘 Naive Bayes – Klasifikasi Keputusan</h3>
+            <p>Halaman ini menampilkan implementasi <b>Naive Bayes</b> dengan dua pendekatan:</p>
+            <ul>
+                <li><b>Model 1 (Pandas DataFrame)</b> – Menggunakan dataset tabular dan perhitungan manual + CategoricalNB.</li>
+                <li><b>Model 2 (List & Numpy)</b> – Menggunakan list of tuples, di-encode dengan LabelEncoder, lalu CategoricalNB.</li>
+            </ul>
+            <p>Silakan isi form di bawah untuk menguji kedua model dengan input yang berbeda.</p>
+        </div>
+
+        <!-- FORM INPUT -->
+        <div class="card p-4 mb-4">
+            <h4 class="section-title">📝 Form Input Naive Bayes</h4>
+
+            <form action="{{ url_for('tugas4_predict') }}" method="POST" class="row g-4">
+
+                <!-- MODEL 1 -->
+                <div class="col-md-6">
+                    <h5>Model 1 – Pandas DataFrame</h5>
+                    <p class="text-muted mb-2">
+                        Dataset: <code>Penghasilan, Pekerjaan, Promo → Beli</code>
+                    </p>
+
+                    <div class="mb-3">
+                        <label class="form-label">Penghasilan</label>
+                        <select name="penghasilan" class="form-select" required>
+                            <option value="Rendah">Rendah</option>
+                            <option value="Sedang">Sedang</option>
+                            <option value="Tinggi">Tinggi</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pekerjaan</label>
+                        <select name="pekerjaan" class="form-select" required>
+                            <option value="PNS">PNS</option>
+                            <option value="Swasta">Swasta</option>
+                            <option value="Mahasiswa">Mahasiswa</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Promo</label>
+                        <select name="promo1" class="form-select" required>
+                            <option value="Ada">Ada</option>
+                            <option value="Tidak">Tidak</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- MODEL 2 -->
+                <div class="col-md-6">
+                    <h5>Model 2 – List & Numpy</h5>
+                    <p class="text-muted mb-2">
+                        Dataset: <code>Usia, Pendapatan, Promo → Beli</code>
+                    </p>
+
+                    <div class="mb-3">
+                        <label class="form-label">Usia</label>
+                        <select name="usia" class="form-select" required>
+                            <option value="Muda">Muda</option>
+                            <option value="Tengah">Tengah</option>
+                            <option value="Tua">Tua</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pendapatan</label>
+                        <select name="pendapatan" class="form-select" required>
+                            <option value="Rendah">Rendah</option>
+                            <option value="Sedang">Sedang</option>
+                            <option value="Tinggi">Tinggi</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Promo</label>
+                        <select name="promo2" class="form-select" required>
+                            <option value="Ya">Ya</option>
+                            <option value="Tidak">Tidak</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary">
+                        🔍 Jalankan Prediksi
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- HASIL MODEL 1 -->
+        {% if result_nb1 %}
+        <div class="card p-4 mb-4">
+            <h4>📊 Hasil Model 1 – Naive Bayes (Pandas DataFrame)</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Input</h6>
+                    <pre>{{ result_nb1.test_case }}</pre>
+
+                    <h6>Prediksi Manual</h6>
+                    <p>
+                        <span class="badge bg-success">
+                            {{ result_nb1.manual_prediction }}
+                        </span>
+                    </p>
+
+                    <h6>Prediksi Sklearn (CategoricalNB)</h6>
+                    <p>
+                        <span class="badge bg-primary">
+                            {{ result_nb1.sklearn_prediction }}
+                        </span>
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Posterior (Manual)</h6>
+                    <pre>{{ result_nb1.manual_posterior }}</pre>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- HASIL MODEL 2 -->
+        {% if result_nb2 %}
+        <div class="card p-4 mb-4">
+            <h4>📊 Hasil Model 2 – Naive Bayes (List & Numpy)</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Input</h6>
+                    <pre>{{ result_nb2.input }}</pre>
+                </div>
+                <div class="col-md-6">
+                    <h6>Prediksi</h6>
+                    <p>
+                        <span class="badge bg-warning text-dark">
+                            {{ result_nb2.prediction }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
